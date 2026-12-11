@@ -24,7 +24,7 @@ async function loadNearbyCities(latitude, longitude) {
 
     try {
         const query = `
-            [out:json][timeout:15];
+            [out:json][timeout:30];
             (
                 node["place"~"city|town"](around:50000,${latitude},${longitude});
                 way["place"~"city|town"](around:50000,${latitude},${longitude});
