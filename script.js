@@ -18,28 +18,6 @@ function getWeatherInfo(code) {
 
 
 // Find and display nearby cities
-async function loadNearbyCities(latitude, longitude) {
-    const nearbyGrid = document.getElementById("nearby-cities-grid");
-
-    nearbyGrid.innerHTML = "<p>Finding nearby cities...</p>";
-
-    try {
-        const query = `
-            [out:json][timeout:30];
-            (
-                node["place"~"city|town"](around:50000,${latitude},${longitude});
-                way["place"~"city|town"](around:50000,${latitude},${longitude});
-            );
-            out center tags;
-        `;
-
-        const response = await fetch(
-            "https://overpass.kumi.systems/api/interpreter",
-            {
-                method: "POST",
-                body: query
-            }
-        );
 
         const data = await response.json();
 
