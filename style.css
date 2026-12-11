@@ -436,3 +436,24 @@ body {
     }
 
 }
+
+/* Dark Minimalist Map Background */
+.weather-card {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+}
+
+.weather-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://commons.wikimedia.org/wiki/Special:Redirect/file/Simplified_World_Map_%28Vector%29.svg");
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: cover;
+    opacity: 0.13;
+    filter: grayscale(1) brightness(1.5);
+    z-index: -1;
+    pointer-events: none;
+}
