@@ -500,3 +500,31 @@ body {
         grid-template-columns: 1fr;
     }
 }
+
+/* Rain Probability - Rainy Glass Effect */
+#rain-chart {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    background: #080808;
+    border-radius: 15px;
+}
+
+#rain-chart::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+
+    background-image:
+        linear-gradient(
+            rgba(8, 8, 8, 0.65),
+            rgba(8, 8, 8, 0.75)
+        ),
+        url("https://images.unsplash.com/photo-1592819005124-1401b90865dd?auto=format&fit=crop&fm=jpg&q=60&w=1600");
+
+    background-size: cover;
+    background-position: center;
+    opacity: 0.9;
+    z-index: -1;
+    pointer-events: none;
+}
