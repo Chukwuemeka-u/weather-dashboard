@@ -88,9 +88,9 @@ async function loadNearbyCities(latitude, longitude) {
         `).join("");
 
     } catch (error) {
-        console.error("Nearby cities error:", error);
-        nearbyGrid.innerHTML = "<p>Unable to load nearby cities.</p>";
-    }
+    console.error("Nearby cities error:", error);
+    nearbyGrid.innerHTML = `<p>Error: ${error.message}</p>`;
+}
 }
 
 
