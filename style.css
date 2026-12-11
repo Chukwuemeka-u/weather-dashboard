@@ -329,3 +329,27 @@ body {
     overflow: hidden;
     z-index: 1;
 }
+
+/* Compact 7-Day Forecast on Mobile */
+@media (max-width: 700px) {
+
+    .forecast-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .forecast-item {
+        padding: 10px 6px;
+        line-height: 1.5;
+        font-size: 13px;
+    }
+
+    .forecast-item h3 {
+        font-size: 15px;
+    }
+
+    .section-card {
+        padding: 15px;
+    }
+
+}
