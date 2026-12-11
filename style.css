@@ -407,3 +407,32 @@ body {
 }
 
 }
+
+/* Compact Hourly Forecast on Mobile */
+@media (max-width: 700px) {
+
+    .hourly-grid {
+        gap: 8px;
+        padding: 8px 0 12px;
+    }
+
+    .hourly-item {
+        flex: 0 0 85px;
+        padding: 12px 8px;
+    }
+
+    .hourly-item h4 {
+        font-size: 12px;
+        margin-bottom: 6px;
+    }
+
+    .hourly-item h3 {
+        font-size: 16px;
+        margin-bottom: 6px;
+    }
+
+    .hourly-item p {
+        font-size: 11px;
+    }
+
+}
