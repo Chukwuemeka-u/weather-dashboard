@@ -16,6 +16,45 @@ function getWeatherInfo(code) {
     return { description: "Thunderstorm", icon: "⛈️" };
 }
 
+// Generate Weather Insights
+function generateWeatherInsights(weatherData) {
+    const current = weatherData.current;
+    const hourly = weatherData.hourly;
+    const daily = weatherData.daily;
+
+    const insights = [];
+
+    const rainChance = Math.max(
+        ...hourly.precipitation_probability.slice(0, 6)
+    );
+
+    if (rainChance >= 60) {
+        insights.push("🌧️ High chance of rain in the next 6 hours. Consider carrying an umbrella.");
+    } else if (rainChance >= 30) {
+        insights.push("🌦️ There is a moderate chance of rain in the next 6 hours.");
+    } else {
+        insights.push("☀️ Little chance of rain in the next 6 hours. Conditions look relatively dry.");
+    }
+
+    if (current.relative_humidity_2m >= 70) {
+        insights.push("💧 Humidity is high. The air may feel damp or uncomfortable.");
+    } else if (current.relative_humidity_2m <= 30) {
+        insights.push("🌵 Humidity is low. The air may feel dry.");
+    }
+
+    if (current.wind_speed_10m >= 30) {
+        insights.push("💨 Strong winds detected. Take care when outdoors.");
+    } else {
+        insights.push("🍃 Wind conditions are relatively calm.");
+    }
+
+    insights.push(
+        `🌡️ Today's temperature is expected to range from ${daily.temperature_2m_min[0]}°C to ${daily.temperature_2m_max[0]}°C.`
+    );
+
+    document.getElementById("weather-insights").innerHTML =
+        insights.map(insight => `<div class="insight-card">${insight}</div>`).join("");
+}
 
 // Search for a city
 async function searchCity() {
