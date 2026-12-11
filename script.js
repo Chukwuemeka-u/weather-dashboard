@@ -233,3 +233,11 @@ cityInput.addEventListener("keydown", (event) => {
         searchCity();
     }
 });
+
+// Initialize Global Weather Map
+const weatherMap = L.map("weather-map").setView([20, 0], 2);
+
+// Load map tiles
+L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+}).addTo(weatherMap);
