@@ -58,6 +58,9 @@ function generateWeatherInsights(weatherData) {
 
 // Search for a city
 async function searchCity() {
+    searchBtn.disabled = true;
+searchBtn.textContent = "Loading...";
+searchBtn.classList.add("loading");
     const city = cityInput.value.trim();
 
     if (city === "") {
