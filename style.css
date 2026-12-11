@@ -184,16 +184,6 @@ button:hover {
     margin-top: 15px;
 }
 
-/* Nearby Cities */
-.city-card {
-    background: #3a3a3a;
-    padding: 18px;
-    border-radius: 12px;
-    margin-bottom: 12px;
-    display: flex;
-    justify-content: space-between;
-}
-
 /* Mobile Design */
 @media (max-width: 700px) {
 
