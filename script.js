@@ -16,6 +16,83 @@ function getWeatherInfo(code) {
     return { description: "Thunderstorm", icon: "⛈️" };
 }
 
+// Find and display nearby cities
+async function loadNearbyCities(latitude, longitude) {
+    const nearbyGrid = document.getElementById("nearby-cities-grid");
+
+    nearbyGrid.innerHTML = "<p>Finding nearby cities...</p>";
+
+    try {
+        const query = `
+            [out:json][timeout:15];
+            (
+                node["place"~"city|town"](around:50000,${latitude},${longitude});
+                way["place"~"city|town"](around:50000,${latitude},${longitude});
+            );
+            out center tags;
+        `;
+
+        const response = await fetch(
+            "https://overpass-api.de/api/interpreter",
+            {
+                method: "POST",
+                body: query
+            }
+        );
+
+        const data = await response.json();
+
+        const places = data.elements
+            .map(place => ({
+                name: place.tags.name,
+                latitude: place.lat ?? place.center?.lat,
+                longitude: place.lon ?? place.center?.lon
+            }))
+            .filter(place =>
+                place.name &&
+                place.latitude &&
+                place.longitude
+            );
+
+        if (places.length === 0) {
+            nearbyGrid.innerHTML = "<p>No nearby cities found.</p>";
+            return;
+        }
+
+        const uniquePlaces = [
+            ...new Map(places.map(place => [place.name, place])).values()
+        ].slice(0, 5);
+
+        const results = await Promise.all(
+            uniquePlaces.map(async place => {
+                const weatherResponse = await fetch(
+                    `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,weather_code&timezone=auto`
+                );
+
+                const weather = await weatherResponse.json();
+
+                return {
+                    ...place,
+                    temperature: weather.current.temperature_2m,
+                    weatherInfo: getWeatherInfo(weather.current.weather_code)
+                };
+            })
+        );
+
+        nearbyGrid.innerHTML = results.map(place => `
+            <div class="city-card">
+                <span>${place.name}</span>
+                <span>${place.weatherInfo.icon}</span>
+                <span>${place.temperature}°C</span>
+            </div>
+        `).join("");
+
+    } catch (error) {
+        console.error("Nearby cities error:", error);
+        nearbyGrid.innerHTML = "<p>Unable to load nearby cities.</p>";
+    }
+}
+
 
 // Search for a city
 async function searchCity() {
@@ -46,6 +123,7 @@ async function searchCity() {
         }
 
         const location = geoData.results[0];
+        loadNearbyCities(location.latitude, location.longitude);
         
         // Move map to searched city
 weatherMap.setView(
