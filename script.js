@@ -116,6 +116,7 @@ cityMarker.bindPopup(
         }
 
         const weatherData = await weatherResponse.json();
+        generateWeatherInsights(weatherData);
         const current = weatherData.current;
 
         const weatherInfo = getWeatherInfo(current.weather_code);
