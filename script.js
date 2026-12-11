@@ -64,9 +64,14 @@ searchBtn.classList.add("loading");
     const city = cityInput.value.trim();
 
     if (city === "") {
-        weatherContainer.innerHTML = "<h2>Please enter a city name.</h2>";
-        return;
-    }
+    weatherContainer.innerHTML = "<h2>Please enter a city name.</h2>";
+
+    searchBtn.disabled = false;
+    searchBtn.textContent = "Search";
+    searchBtn.classList.remove("loading");
+
+    return;
+}
 
     weatherContainer.innerHTML = "<h2>Loading weather information...</h2>";
 
@@ -276,16 +281,20 @@ window.rainChartInstance = new Chart(rainCanvas, {
             </div>
         `;
 
-    } catch (error) {
-        weatherContainer.innerHTML = `
-            <h2>Unable to retrieve weather information.</h2>
-            <p>Please try again.</p>
-        `;
+   } catch (error) {
+    weatherContainer.innerHTML = `
+        <h2>Unable to retrieve weather information.</h2>
+        <p>Please try again.</p>
+    `;
 
-        console.error(error);
-    }
+    console.error(error);
+
+} finally {
+    searchBtn.disabled = false;
+    searchBtn.textContent = "Search";
+    searchBtn.classList.remove("loading");
 }
-
+}
 
 // Search button
 searchBtn.addEventListener("click", searchCity);
