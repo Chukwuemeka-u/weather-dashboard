@@ -269,3 +269,34 @@ button:hover {
         grid-template-columns: repeat(2, 1fr);
     }
 }
+
+/* Hourly Forecast */
+.hourly-grid {
+    display: flex;
+    gap: 15px;
+    overflow-x: auto;
+    padding: 10px 0 20px;
+}
+
+.hourly-item {
+    flex: 0 0 120px;
+    background: #3a3a3a;
+    border-radius: 12px;
+    padding: 18px 12px;
+    text-align: center;
+}
+
+.hourly-item h4 {
+    color: #aaaaaa;
+    margin-bottom: 10px;
+}
+
+.hourly-item h3 {
+    color: #FACC15;
+    margin-bottom: 10px;
+}
+
+.hourly-item p {
+    color: #cccccc;
+    font-size: 13px;
+}
