@@ -33,7 +33,7 @@ async function loadNearbyCities(latitude, longitude) {
         `;
 
         const response = await fetch(
-            "https://overpass-api.de/api/interpreter",
+            "https://overpass.kumi.systems/api/interpreter",
             {
                 method: "POST",
                 body: query
