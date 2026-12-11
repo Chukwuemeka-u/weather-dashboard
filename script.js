@@ -1,7 +1,23 @@
 const cityInput = document.getElementById("city-input");
 const searchBtn = document.getElementById("search-btn");
 const weatherContainer = document.getElementById("weather-container");
+const currentLocation = document.getElementById("current-location");
 
+// Convert weather codes into descriptions and icons
+function getWeatherInfo(code) {
+    if (code === 0) return { description: "Clear Sky", icon: "☀️" };
+    if (code <= 2) return { description: "Partly Cloudy", icon: "🌤️" };
+    if (code === 3) return { description: "Overcast", icon: "☁️" };
+    if (code <= 48) return { description: "Foggy", icon: "🌫️" };
+    if (code <= 67) return { description: "Rainy", icon: "🌧️" };
+    if (code <= 77) return { description: "Snowy", icon: "❄️" };
+    if (code <= 82) return { description: "Rain Showers", icon: "🌦️" };
+    if (code <= 86) return { description: "Snow Showers", icon: "🌨️" };
+    return { description: "Thunderstorm", icon: "⛈️" };
+}
+
+
+// Search for a city
 async function searchCity() {
     const city = cityInput.value.trim();
 
@@ -10,30 +26,100 @@ async function searchCity() {
         return;
     }
 
+    weatherContainer.innerHTML = "<h2>Loading weather information...</h2>";
+
     try {
-        const response = await fetch(
+        // Get city coordinates
+        const geoResponse = await fetch(
             `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(city)}&count=1&language=en&format=json`
         );
 
-        const data = await response.json();
+        if (!geoResponse.ok) {
+            throw new Error("Could not find location.");
+        }
 
-        if (!data.results) {
+        const geoData = await geoResponse.json();
+
+        if (!geoData.results || geoData.results.length === 0) {
             weatherContainer.innerHTML = "<h2>City not found.</h2>";
             return;
         }
 
-        const location = data.results[0];
+        const location = geoData.results[0];
 
+        // Get weather information
+        const weatherResponse = await fetch(
+            `https://api.open-meteo.com/v1/forecast?latitude=${location.latitude}&longitude=${location.longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,surface_pressure&timezone=auto`
+        );
+
+        if (!weatherResponse.ok) {
+            throw new Error("Could not retrieve weather data.");
+        }
+
+        const weatherData = await weatherResponse.json();
+        const current = weatherData.current;
+
+        const weatherInfo = getWeatherInfo(current.weather_code);
+
+        // Update location
+        currentLocation.textContent = `${location.name}, ${location.country}`;
+
+        // Display weather information
         weatherContainer.innerHTML = `
             <h2>${location.name}, ${location.country}</h2>
-            <p>Latitude: ${location.latitude}</p>
-            <p>Longitude: ${location.longitude}</p>
+
+            <div class="weather-placeholder">
+                ${weatherInfo.icon}
+            </div>
+
+            <h1 style="color: #FACC15; font-size: 55px;">
+                ${current.temperature_2m}°C
+            </h1>
+
+            <h3>${weatherInfo.description}</h3>
+
+            <div class="weather-details">
+
+                <div>
+                    <h4>Feels Like</h4>
+                    <p>${current.apparent_temperature}°C</p>
+                </div>
+
+                <div>
+                    <h4>Humidity</h4>
+                    <p>${current.relative_humidity_2m}%</p>
+                </div>
+
+                <div>
+                    <h4>Wind Speed</h4>
+                    <p>${current.wind_speed_10m} km/h</p>
+                </div>
+
+                <div>
+                    <h4>Pressure</h4>
+                    <p>${current.surface_pressure} hPa</p>
+                </div>
+
+            </div>
         `;
 
     } catch (error) {
-        weatherContainer.innerHTML = "<h2>Something went wrong. Try again.</h2>";
+        weatherContainer.innerHTML = `
+            <h2>Unable to retrieve weather information.</h2>
+            <p>Please try again.</p>
+        `;
+
         console.error(error);
     }
 }
 
+
+// Search button
 searchBtn.addEventListener("click", searchCity);
+
+// Search when Enter is pressed
+cityInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        searchCity();
+    }
+});
