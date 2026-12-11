@@ -60,7 +60,31 @@ async function searchCity() {
         const current = weatherData.current;
 
         const weatherInfo = getWeatherInfo(current.weather_code);
+         // Display 7-day forecast
+const forecastGrid = document.getElementById("forecast-grid");
 
+forecastGrid.innerHTML = weatherData.daily.time.map((date, index) => {
+    const forecastInfo = getWeatherInfo(weatherData.daily.weather_code[index]);
+
+    const day = new Date(date).toLocaleDateString("en-US", {
+        weekday: "short"
+    });
+
+    return `
+        <div class="forecast-item">
+            <h3>${day}</h3>
+            <div style="font-size: 30px; margin: 10px 0;">
+                ${forecastInfo.icon}
+            </div>
+            <p>${forecastInfo.description}</p>
+            <p>High: ${weatherData.daily.temperature_2m_max[index]}°C</p>
+            <p>Low: ${weatherData.daily.temperature_2m_min[index]}°C</p>
+            <p>Rain: ${weatherData.daily.precipitation_probability_max[index] ?? 0}%</p>
+        </div>
+    `;
+}).join("");
+
+        
         // Update location
         currentLocation.textContent = `${location.name}, ${location.country}`;
 
