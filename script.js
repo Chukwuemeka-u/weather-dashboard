@@ -46,7 +46,6 @@ async function searchCity() {
         }
 
         const location = geoData.results[0];
-        loadNearbyCities(location.latitude, location.longitude);
         
         // Move map to searched city
 weatherMap.setView(
