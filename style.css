@@ -1,3 +1,4 @@
+/* General Reset */
 * {
     margin: 0;
     padding: 0;
@@ -11,43 +12,91 @@ body {
     padding: 20px;
 }
 
-header {
-    text-align: center;
-    margin: 30px 0;
-}
-
-header h1 {
-    color: #FACC15;
-    margin-bottom: 10px;
-}
-
-header p {
-    color: #ffffff;
-}
-
-main {
-    max-width: 800px;
+/* Dashboard Layout */
+.dashboard {
+    display: flex;
+    gap: 20px;
+    max-width: 1500px;
     margin: auto;
 }
 
+/* Sidebar */
+.sidebar {
+    width: 75px;
+    min-width: 75px;
+    background: #292929;
+    border-radius: 20px;
+    padding: 25px 10px;
+    text-align: center;
+}
+
+.sidebar h2 {
+    color: #FACC15;
+    font-size: 28px;
+    margin-bottom: 45px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 35px;
+}
+
+.sidebar nav a {
+    color: #ffffff;
+    text-decoration: none;
+    font-size: 25px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    min-width: 0;
+}
+
+.top-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+    gap: 15px;
+}
+
+.top-header h1 {
+    color: #FACC15;
+    margin-bottom: 8px;
+}
+
+.top-header p {
+    color: #aaaaaa;
+}
+
+.location {
+    color: #FACC15;
+}
+
+/* Search */
 .search-section {
     display: flex;
-    gap: 10px;
-    margin-bottom: 30px;
+    gap: 12px;
+    margin-bottom: 25px;
 }
 
 input {
     flex: 1;
-    padding: 14px;
+    min-width: 0;
+    padding: 15px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
+    background: #292929;
+    color: white;
     font-size: 16px;
 }
 
 button {
-    padding: 14px 20px;
+    padding: 15px 25px;
     border: none;
-    border-radius: 8px;
+    border-radius: 10px;
     background: #FACC15;
     color: #080808;
     font-weight: bold;
@@ -58,16 +107,130 @@ button:hover {
     background: #eab308;
 }
 
-#weather-container {
+/* Weather Card */
+.weather-card {
     background: #292929;
-    padding: 25px;
-    border-radius: 12px;
-    text-align: center;
-    color: #ffffff;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 25px;
+    min-height: 200px;
 }
 
-@media (max-width: 500px) {
-    .search-section {
+.weather-card h2 {
+    color: #FACC15;
+    margin-bottom: 12px;
+}
+
+.weather-card p {
+    color: #cccccc;
+}
+
+.weather-placeholder {
+    font-size: 65px;
+    margin-top: 20px;
+}
+
+/* General Sections */
+.section-card {
+    background: #292929;
+    border-radius: 18px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section-card h2 {
+    color: #FACC15;
+    margin-bottom: 20px;
+}
+
+/* Forecast */
+.forecast-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+}
+
+.forecast-item {
+    background: #3a3a3a;
+    padding: 18px 10px;
+    border-radius: 12px;
+    text-align: center;
+    line-height: 2;
+}
+
+/* Lower Dashboard */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 20px;
+}
+
+.map-placeholder {
+    background: #1a1a1a;
+    border-radius: 12px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 55px;
+}
+
+.map-placeholder p {
+    font-size: 14px;
+    color: #aaaaaa;
+    margin-top: 15px;
+}
+
+/* Nearby Cities */
+.city-card {
+    background: #3a3a3a;
+    padding: 18px;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+}
+
+/* Mobile Design */
+@media (max-width: 700px) {
+
+    body {
+        padding: 12px;
+    }
+
+    .sidebar {
+        width: 55px;
+        min-width: 55px;
+        padding: 20px 5px;
+    }
+
+    .sidebar nav {
+        gap: 25px;
+    }
+
+    .sidebar nav a {
+        font-size: 20px;
+    }
+
+    .top-header {
         flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .top-header h1 {
+        font-size: 23px;
+    }
+
+    .forecast-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .weather-card {
+        padding: 20px;
     }
 }
