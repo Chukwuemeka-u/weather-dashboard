@@ -6,8 +6,8 @@
 
 body {
     font-family: Arial, sans-serif;
-    background: #0f172a;
-    color: white;
+    background: #080808;
+    color: #ffffff;
     padding: 20px;
 }
 
@@ -17,12 +17,12 @@ header {
 }
 
 header h1 {
-    color: #38bdf8;
+    color: #FACC15;
     margin-bottom: 10px;
 }
 
 header p {
-    color: #cbd5e1;
+    color: #ffffff;
 }
 
 main {
@@ -48,8 +48,8 @@ button {
     padding: 14px 20px;
     border: none;
     border-radius: 8px;
-    background: #38bdf8;
-    color: #0f172a;
+    background: #FACC15;
+    color: #080808;
     font-weight: bold;
     cursor: pointer;
 }
@@ -59,10 +59,11 @@ button:hover {
 }
 
 #weather-container {
-    background: #1e293b;
+    background: #292929;
     padding: 25px;
     border-radius: 12px;
     text-align: center;
+    color: #ffffff;
 }
 
 @media (max-width: 500px) {
