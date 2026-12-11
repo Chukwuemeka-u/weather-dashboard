@@ -111,6 +111,65 @@ hourlyGrid.innerHTML = hourly.time.slice(currentTimeIndex, currentTimeIndex + 24
         </div>
     `;
 }).join("");
+
+        // Rain Probability Chart
+const rainProbabilities = hourly.precipitation_probability.slice(
+    currentTimeIndex,
+    currentTimeIndex + 24
+);
+
+const rainLabels = hourly.time.slice(
+    currentTimeIndex,
+    currentTimeIndex + 24
+).map(time => new Date(time).toLocaleTimeString("en-US", {
+    hour: "numeric",
+    hour12: true
+}));
+
+const rainCanvas = document.getElementById("rainChart");
+
+if (window.rainChartInstance) {
+    window.rainChartInstance.destroy();
+}
+
+window.rainChartInstance = new Chart(rainCanvas, {
+    type: "line",
+    data: {
+        labels: rainLabels,
+        datasets: [{
+            label: "Rain Probability (%)",
+            data: rainProbabilities,
+            borderColor: "#FACC15",
+            backgroundColor: "rgba(250, 204, 21, 0.15)",
+            fill: true,
+            tension: 0.4
+        }]
+    },
+    options: {
+        responsive: true,
+        scales: {
+            y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: {
+                    color: "#ffffff"
+                }
+            },
+            x: {
+                ticks: {
+                    color: "#ffffff"
+                }
+            }
+        },
+        plugins: {
+            legend: {
+                labels: {
+                    color: "#ffffff"
+                }
+            }
+        }
+    }
+});
         
         // Update location
         currentLocation.textContent = `${location.name}, ${location.country}`;
