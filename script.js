@@ -126,12 +126,13 @@ const uniquePlaces = [
         );
 
         nearbyGrid.innerHTML = results.map(place => `
-            <div class="city-card">
-                <span>${place.name}</span>
-                <span>${place.weatherInfo.icon}</span>
-                <span>${place.temperature}°C</span>
-            </div>
-        `).join("");
+    <div class="city-card">
+        <span>${place.name}</span>
+        <span>${place.weatherInfo.icon}</span>
+        <span>${place.temperature}°C</span>
+        <small>${Math.round(place.distance)} km away</small>
+    </div>
+`).join("");
 
     } catch (error) {
     console.error("Nearby cities error:", error);
