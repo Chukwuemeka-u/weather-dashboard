@@ -457,3 +457,29 @@ body {
     z-index: -1;
     pointer-events: none;
 }
+
+/* Dark Map Background - Top Header */
+.top-header {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    padding: 25px;
+    border-radius: 15px;
+}
+
+.top-header::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://basemaps.cartocdn.com/rastertiles/dark_all/1/1/1.png");
+    background-size: cover;
+    background-position: center;
+    opacity: 0.45;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.top-header > * {
+    position: relative;
+    z-index: 1;
+}
