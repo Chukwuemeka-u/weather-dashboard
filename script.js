@@ -258,7 +258,7 @@ cityInput.addEventListener("keydown", (event) => {
 const weatherMap = L.map("weather-map").setView([20, 0], 2);
 let cityMarker;
 
-// Load map tiles
-L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
-    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+// Load dark map tiles
+L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+    attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
 }).addTo(weatherMap);
