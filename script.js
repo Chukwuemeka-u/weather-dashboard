@@ -84,6 +84,33 @@ forecastGrid.innerHTML = weatherData.daily.time.map((date, index) => {
     `;
 }).join("");
 
+        // Display hourly forecast
+const hourlyGrid = document.getElementById("hourly-grid");
+
+const hourly = weatherData.hourly;
+const currentTimeIndex = hourly.time.findIndex(time => time >= weatherData.current.time);
+
+hourlyGrid.innerHTML = hourly.time.slice(currentTimeIndex, currentTimeIndex + 24).map((time, index) => {
+
+    const dataIndex = currentTimeIndex + index;
+    const hourlyInfo = getWeatherInfo(hourly.weather_code[dataIndex]);
+
+    const hour = new Date(time).toLocaleTimeString("en-US", {
+        hour: "numeric",
+        hour12: true
+    });
+
+    return `
+        <div class="hourly-item">
+            <h4>${hour}</h4>
+            <div style="font-size: 28px; margin: 10px 0;">
+                ${hourlyInfo.icon}
+            </div>
+            <h3>${hourly.temperature_2m[dataIndex]}°C</h3>
+            <p>Rain: ${hourly.precipitation_probability[dataIndex]}%</p>
+        </div>
+    `;
+}).join("");
         
         // Update location
         currentLocation.textContent = `${location.name}, ${location.country}`;
