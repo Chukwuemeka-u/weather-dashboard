@@ -143,6 +143,8 @@ button:hover {
     margin-bottom: 20px;
 }
 
+
+
 /* Forecast */
 .forecast-grid {
     display: grid;
@@ -232,5 +234,38 @@ button:hover {
 
     .weather-card {
         padding: 20px;
+    }
+}
+
+/* Weather Details */
+.weather-details {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-top: 30px;
+}
+
+.weather-details div {
+    background: #3a3a3a;
+    padding: 20px;
+    border-radius: 12px;
+    text-align: center;
+}
+
+.weather-details h4 {
+    color: #aaaaaa;
+    margin-bottom: 12px;
+}
+
+.weather-details p {
+    color: #FACC15;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+/* Mobile Weather Details */
+@media (max-width: 700px) {
+    .weather-details {
+        grid-template-columns: repeat(2, 1fr);
     }
 }
