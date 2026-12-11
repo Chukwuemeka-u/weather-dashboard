@@ -46,6 +46,26 @@ async function searchCity() {
         }
 
         const location = geoData.results[0];
+        
+        // Move map to searched city
+weatherMap.setView(
+    [location.latitude, location.longitude],
+    10
+);
+
+// Add location marker
+if (cityMarker) {
+    weatherMap.removeLayer(cityMarker);
+}
+
+cityMarker = L.marker([
+    location.latitude,
+    location.longitude
+]).addTo(weatherMap);
+
+cityMarker.bindPopup(
+    `${location.name}, ${location.country}`
+).openPopup();
 
         // Get weather information
         const weatherResponse = await fetch(
@@ -236,6 +256,7 @@ cityInput.addEventListener("keydown", (event) => {
 
 // Initialize Global Weather Map
 const weatherMap = L.map("weather-map").setView([20, 0], 2);
+let cityMarker;
 
 // Load map tiles
 L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
