@@ -259,6 +259,8 @@ const weatherMap = L.map("weather-map").setView([20, 0], 2);
 let cityMarker;
 
 // Load dark map tiles
-L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
+L.tileLayer("https://basemaps.cartocdn.com/rastert
+iles/voyager/{z}/{x}/{y}.png?key=cb1_
+50t3_1_dada@bde6f129c18e7e35577", {
     attribution: '&copy; OpenStreetMap contributors &copy; CARTO'
 }).addTo(weatherMap);
