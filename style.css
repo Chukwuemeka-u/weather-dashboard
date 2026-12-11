@@ -476,3 +476,27 @@ body {
     position: relative;
     z-index: 1;
 }
+
+/* Weather Insights */
+#weather-insights {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 20px;
+}
+
+.insight-card {
+    background: #292929;
+    border-left: 3px solid #FACC15;
+    padding: 18px;
+    border-radius: 12px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #fff;
+}
+
+@media (max-width: 700px) {
+    #weather-insights {
+        grid-template-columns: 1fr;
+    }
+}
