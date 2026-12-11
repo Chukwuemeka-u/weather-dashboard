@@ -300,3 +300,12 @@ button:hover {
     color: #cccccc;
     font-size: 13px;
 }
+
+/* Interactive Weather Map */
+#weather-map {
+    width: 100%;
+    height: 400px;
+    border-radius: 12px;
+    overflow: hidden;
+    z-index: 1;
+}
