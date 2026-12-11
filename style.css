@@ -472,11 +472,12 @@ body {
     content: "";
     position: absolute;
     inset: 0;
-    background-image: url("https://basemaps.cartocdn.com/rastertiles/dark_all/2/2/1.png");
+    background-image: url("https://commons.wikimedia.org/wiki/Special:FilePath/Simplified_World_Map_%28Vector%29.svg");
     background-repeat: no-repeat;
     background-position: center;
     background-size: cover;
-    opacity: 0.8;
+    opacity: 0.18;
+    filter: grayscale(1) brightness(1.5);
     z-index: 0;
     pointer-events: none;
 }
