@@ -43,25 +43,52 @@ async function loadNearbyCities(latitude, longitude) {
         const data = await response.json();
 
         const places = data.elements
-            .map(place => ({
-                name: place.tags.name,
-                latitude: place.lat ?? place.center?.lat,
-                longitude: place.lon ?? place.center?.lon
-            }))
-            .filter(place =>
-                place.name &&
-                place.latitude &&
-                place.longitude
-            );
+    .map(place => {
+        const lat = place.lat ?? place.center?.lat;
+        const lon = place.lon ?? place.center?.lon;
 
-        if (places.length === 0) {
-            nearbyGrid.innerHTML = "<p>No nearby cities found.</p>";
-            return;
+        if (!place.tags.name || lat == null || lon == null) {
+            return null;
         }
 
-        const uniquePlaces = [
-            ...new Map(places.map(place => [place.name, place])).values()
-        ].slice(0, 5);
+        const distance = getDistance(
+            latitude,
+            longitude,
+            lat,
+            lon
+        );
+
+        return {
+            name: place.tags.name,
+            latitude: lat,
+            longitude: lon,
+            type: place.tags.place,
+            population: Number(place.tags.population) || 0,
+            distance: distance
+        };
+    })
+    .filter(place =>
+        place &&
+        place.distance > 5
+    );
+
+const uniquePlaces = [
+    ...new Map(
+        places.map(place => [place.name, place])
+    ).values()
+]
+.sort((a, b) => {
+    if (a.type !== b.type) {
+        return a.type === "city" ? -1 : 1;
+    }
+
+    if (a.population !== b.population) {
+        return b.population - a.population;
+    }
+
+    return a.distance - b.distance;
+})
+.slice(0, 5);
 
         const results = await Promise.all(
             uniquePlaces.map(async place => {
