@@ -553,3 +553,23 @@ body {
         transform: rotate(360deg);
     }
 }
+
+/* Error Messages */
+.error-message {
+    text-align: center;
+    padding: 25px;
+    background: #292929;
+    border-radius: 15px;
+    border-left: 4px solid #FACC15;
+}
+
+.error-message h2 {
+    color: #FACC15;
+    margin-bottom: 12px;
+}
+
+.error-message p {
+    color: #ffffff;
+    margin-top: 8px;
+    font-size: 14px;
+}
