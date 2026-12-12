@@ -573,3 +573,25 @@ body {
     margin-top: 8px;
     font-size: 14px;
 }
+
+/* Current Location Button */
+#location-btn {
+    background: #292929;
+    color: #FACC15;
+    border: 1px solid #FACC15;
+    padding: 12px 18px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+#location-btn:hover {
+    background: #FACC15;
+    color: #080808;
+}
+
+#location-btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
