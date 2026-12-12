@@ -383,8 +383,66 @@ window.rainChartInstance = new Chart(rainCanvas, {
 }
 }
 
+// Detect Current Location
+async function detectCurrentLocation() {
+    if (!navigator.geolocation) {
+        alert("Your browser does not support location detection.");
+        return;
+    }
+
+    locationBtn.disabled = true;
+    locationBtn.textContent = "Detecting...";
+
+    navigator.geolocation.getCurrentPosition(
+        async (position) => {
+            try {
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+
+                const response = await fetch(
+                    `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${latitude}&longitude=${longitude}&localityLanguage=en`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Location lookup failed.");
+                }
+
+                const data = await response.json();
+
+                const city =
+                    data.city ||
+                    data.locality ||
+                    data.principalSubdivision;
+
+                if (!city) {
+                    throw new Error("Could not identify your city.");
+                }
+
+                cityInput.value = city;
+                await searchCity();
+
+            } catch (error) {
+                alert("Unable to identify your current location. Please try searching manually.");
+                console.error(error);
+            } finally {
+                locationBtn.disabled = false;
+                locationBtn.textContent = "📍 My Location";
+            }
+        },
+
+        (error) => {
+            alert("Location access was denied or unavailable. Please enable location permissions.");
+
+            locationBtn.disabled = false;
+            locationBtn.textContent = "📍 My Location";
+        }
+    );
+}
+
 // Search button
 searchBtn.addEventListener("click", searchCity);
+// Current Location button
+locationBtn.addEventListener("click", detectCurrentLocation);
 
 // Search when Enter is pressed
 cityInput.addEventListener("keydown", (event) => {
