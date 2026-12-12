@@ -24,36 +24,113 @@ function generateWeatherInsights(weatherData) {
 
     const insights = [];
 
-    const rainChance = Math.max(
-        ...hourly.precipitation_probability.slice(0, 6)
+    // Find the current hour in the forecast
+    let startIndex = hourly.time.findIndex(
+        time => time >= current.time
     );
 
-    if (rainChance >= 60) {
-        insights.push("🌧️ High chance of rain in the next 6 hours. Consider carrying an umbrella.");
-    } else if (rainChance >= 30) {
-        insights.push("🌦️ There is a moderate chance of rain in the next 6 hours.");
+    if (startIndex === -1) startIndex = 0;
+
+    // RAIN ANALYSIS - Next 6 hours
+    const rainData = hourly.precipitation_probability.slice(
+        startIndex,
+        startIndex + 6
+    );
+
+    const maxRain = Math.max(...rainData.filter(v => v !== null));
+
+    const rainIndex = rainData.indexOf(maxRain);
+    const rainTime = hourly.time[startIndex + rainIndex];
+
+    if (maxRain >= 60) {
+        insights.push(
+            `🌧️ Rain alert: Rain probability reaches ${maxRain}% around ${new Date(rainTime).toLocaleTimeString("en-US", {hour: "numeric", hour12: true})}. Consider carrying an umbrella.`
+        );
+    } else if (maxRain >= 30) {
+        insights.push(
+            `🌦️ Rain outlook: There is a ${maxRain}% chance of rain during the next 6 hours, peaking around ${new Date(rainTime).toLocaleTimeString("en-US", {hour: "numeric", hour12: true})}.`
+        );
     } else {
-        insights.push("☀️ Little chance of rain in the next 6 hours. Conditions look relatively dry.");
+        insights.push(
+            `☀️ Rain outlook: The highest forecast rain probability over the next 6 hours is only ${maxRain}%. Rain is unlikely during this period.`
+        );
     }
 
-    if (current.relative_humidity_2m >= 70) {
-        insights.push("💧 Humidity is high. The air may feel damp or uncomfortable.");
-    } else if (current.relative_humidity_2m <= 30) {
-        insights.push("🌵 Humidity is low. The air may feel dry.");
-    }
-
-    if (current.wind_speed_10m >= 30) {
-        insights.push("💨 Strong winds detected. Take care when outdoors.");
-    } else {
-        insights.push("🍃 Wind conditions are relatively calm.");
-    }
+    // TEMPERATURE ANALYSIS
+    const temperature = current.temperature_2m;
+    const todayHigh = daily.temperature_2m_max[0];
+    const todayLow = daily.temperature_2m_min[0];
 
     insights.push(
-        `🌡️ Today's temperature is expected to range from ${daily.temperature_2m_min[0]}°C to ${daily.temperature_2m_max[0]}°C.`
+        `🌡️ Temperature: Currently ${temperature}°C. Today's forecast ranges from ${todayLow}°C to ${todayHigh}°C.`
     );
 
+    // HUMIDITY ANALYSIS
+    const humidity = current.relative_humidity_2m;
+
+    if (humidity >= 80) {
+        insights.push(
+            `💧 Humidity alert: ${humidity}% relative humidity. The air is very humid and may feel sticky.`
+        );
+    } else if (humidity >= 60) {
+        insights.push(
+            `💧 Humidity: ${humidity}%. Moisture levels are relatively high.`
+        );
+    } else if (humidity >= 35) {
+        insights.push(
+            `💧 Humidity: ${humidity}%. Moisture levels are moderate.`
+        );
+    } else {
+        insights.push(
+            `🌵 Humidity: ${humidity}%. The air is relatively dry.`
+        );
+    }
+
+    // WIND ANALYSIS
+    const wind = current.wind_speed_10m;
+
+    if (wind >= 40) {
+        insights.push(
+            `💨 Wind alert: Wind speed is ${wind} km/h. Conditions are very windy.`
+        );
+    } else if (wind >= 25) {
+        insights.push(
+            `💨 Wind conditions: ${wind} km/h. Moderate to strong winds are present.`
+        );
+    } else if (wind >= 10) {
+        insights.push(
+            `🍃 Wind conditions: ${wind} km/h. A light to moderate breeze is present.`
+        );
+    } else {
+        insights.push(
+            `🍃 Wind conditions: ${wind} km/h. Winds are light.`
+        );
+    }
+
+    // TOMORROW'S TEMPERATURE COMPARISON
+    if (daily.temperature_2m_max.length > 1) {
+        const tomorrowHigh = daily.temperature_2m_max[1];
+        const difference = tomorrowHigh - todayHigh;
+
+        if (difference >= 2) {
+            insights.push(
+                `📈 Tomorrow's forecast high is ${tomorrowHigh}°C, which is ${difference.toFixed(1)}°C warmer than today.`
+            );
+        } else if (difference <= -2) {
+            insights.push(
+                `📉 Tomorrow's forecast high is ${tomorrowHigh}°C, which is ${Math.abs(difference).toFixed(1)}°C cooler than today.`
+            );
+        } else {
+            insights.push(
+                `🌤️ Tomorrow's forecast high is ${tomorrowHigh}°C, similar to today's expected high of ${todayHigh}°C.`
+            );
+        }
+    }
+
     document.getElementById("weather-insights").innerHTML =
-        insights.map(insight => `<div class="insight-card">${insight}</div>`).join("");
+        insights.map(insight =>
+            `<div class="insight-card">${insight}</div>`
+        ).join("");
 }
 
 // Search for a city
