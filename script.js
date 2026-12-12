@@ -248,8 +248,8 @@ forecastGrid.innerHTML = weatherData.daily.time.map((date, index) => {
                 ${forecastInfo.icon}
             </div>
             <p>${forecastInfo.description}</p>
-            <p>High: ${weatherData.daily.temperature_2m_max[index]}°C</p>
-            <p>Low: ${weatherData.daily.temperature_2m_min[index]}°C</p>
+            <p>High: ${formatTemperature(weatherData.daily.temperature_2m_max[index])}</p>
+            <p>Low: ${formatTemperature(weatherData.daily.temperature_2m_min[index])}</p>
             <p>Rain: ${weatherData.daily.precipitation_probability_max[index] ?? 0}%</p>
         </div>
     `;
@@ -277,7 +277,7 @@ hourlyGrid.innerHTML = hourly.time.slice(currentTimeIndex, currentTimeIndex + 24
             <div style="font-size: 28px; margin: 10px 0;">
                 ${hourlyInfo.icon}
             </div>
-            <h3>${hourly.temperature_2m[dataIndex]}°C</h3>
+            <h3>${formatTemperature(hourly.temperature_2m[dataIndex])}</h3>
             <p>Rain: ${hourly.precipitation_probability[dataIndex]}%</p>
         </div>
     `;
@@ -354,7 +354,7 @@ window.rainChartInstance = new Chart(rainCanvas, {
             </div>
 
             <h1 style="color: #FACC15; font-size: 55px;">
-                ${current.temperature_2m}°C
+                ${formatTemperature(current.temperature_2m)}
             </h1>
 
             <h3>${weatherInfo.description}</h3>
@@ -363,7 +363,7 @@ window.rainChartInstance = new Chart(rainCanvas, {
 
                 <div>
                     <h4>Feels Like</h4>
-                    <p>${current.apparent_temperature}°C</p>
+                    ${formatTemperature(current.temperature_2m)}
                 </div>
 
                 <div>
@@ -460,6 +460,15 @@ async function detectCurrentLocation() {
 
 // Search button
 searchBtn.addEventListener("click", searchCity);
+
+// Update weather when temperature unit changes
+temperatureUnit.addEventListener("change", () => {
+    if (cityInput.value.trim() !== "") {
+        searchCity();
+    }
+});
+
+
 // Current Location button
 locationBtn.addEventListener("click", detectCurrentLocation);
 
