@@ -595,3 +595,33 @@ body {
     opacity: 0.6;
     cursor: wait;
 }
+
+/* Settings Section */
+#settings {
+    margin-top: 20px;
+}
+
+.setting-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 20px;
+    padding: 15px;
+    background: #080808;
+    border-radius: 10px;
+}
+
+.setting-item label {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+#temperature-unit {
+    background: #292929;
+    color: #FACC15;
+    border: 1px solid #FACC15;
+    padding: 10px;
+    border-radius: 8px;
+    cursor: pointer;
+}
