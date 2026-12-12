@@ -165,9 +165,15 @@ searchBtn.classList.add("loading");
         const geoData = await geoResponse.json();
 
         if (!geoData.results || geoData.results.length === 0) {
-            weatherContainer.innerHTML = "<h2>City not found.</h2>";
-            return;
-        }
+    weatherContainer.innerHTML = `
+        <div class="error-message">
+            <h2>📍 City Not Found</h2>
+            <p>We couldn't find "${city}".</p>
+            <p>Please check the spelling or try another city.</p>
+        </div>
+    `;
+    return;
+}
 
         const location = geoData.results[0];
         
@@ -360,11 +366,14 @@ window.rainChartInstance = new Chart(rainCanvas, {
 
    } catch (error) {
     weatherContainer.innerHTML = `
-        <h2>Unable to retrieve weather information.</h2>
-        <p>Please try again.</p>
+        <div class="error-message">
+            <h2>⚠️ Something Went Wrong</h2>
+            <p>We couldn't retrieve weather information.</p>
+            <p>Please check your internet connection and try again.</p>
+        </div>
     `;
 
-    console.error(error);
+    console.error("Weather Dashboard Error:", error);
 
 } finally {
     searchBtn.disabled = false;
