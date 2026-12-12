@@ -1,6 +1,7 @@
 const cityInput = document.getElementById("city-input");
 const searchBtn = document.getElementById("search-btn");
 const locationBtn = document.getElementById("location-btn");
+const temperatureUnit = document.getElementById("temperature-unit");
 const weatherContainer = document.getElementById("weather-container");
 const currentLocation = document.getElementById("current-location");
 
