@@ -2,6 +2,24 @@ const cityInput = document.getElementById("city-input");
 const searchBtn = document.getElementById("search-btn");
 const locationBtn = document.getElementById("location-btn");
 const temperatureUnit = document.getElementById("temperature-unit");
+
+// Temperature Conversion
+function convertTemperature(celsius) {
+    if (temperatureUnit.value === "fahrenheit") {
+        return (celsius * 9 / 5) + 32;
+    }
+
+    return celsius;
+}
+
+function formatTemperature(celsius) {
+    const temperature = convertTemperature(celsius);
+    const unit = temperatureUnit.value === "fahrenheit" ? "°F" : "°C";
+
+    return `${temperature.toFixed(1)}${unit}`;
+}
+
+
 const weatherContainer = document.getElementById("weather-container");
 const currentLocation = document.getElementById("current-location");
 
